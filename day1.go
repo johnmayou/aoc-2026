@@ -2,7 +2,6 @@ package main
 
 import (
 	"bufio"
-	"fmt"
 	"io"
 	"iter"
 	"log"
@@ -155,7 +154,7 @@ func parse(in io.Reader) (nums []int, err error) {
 	return
 }
 
-func main() {
+func day1() (int, int) {
 	file, err := os.Open("input.txt")
 	if err != nil {
 		log.Fatalf("error opening file: %s", err)
@@ -164,6 +163,5 @@ func main() {
 	if err != nil {
 		log.Fatalf("error parsing file: %s", err)
 	}
-	fmt.Printf("Part 1: %d\n", solve1(nums))
-	fmt.Printf("Part 2: %d\n", solve2(nums))
+	return solve1(nums), solve2(nums)
 }
