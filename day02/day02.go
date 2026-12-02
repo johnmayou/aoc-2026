@@ -13,8 +13,7 @@ var wayLookup = []byte{'r', 'o', 'y', 'g', 'b', 'v'}
 
 func part1(input []byte) int {
 	pos := 0
-	for i, nextChar := range input {
-		_ = i
+	for _, nextChar := range input {
 		currOrder := posLookup[wayLookup[pos%6]]
 		nextOrder := posLookup[nextChar]
 		if nextOrder > currOrder {
@@ -29,8 +28,26 @@ func part1(input []byte) int {
 }
 
 func part2(input []byte) int {
-	_ = input
-	return 0
+	counts := make(map[byte]int)
+	for _, ch := range input {
+		if _, ok := counts[ch]; !ok {
+			counts[ch] = 0
+		}
+		counts[ch] += 1
+	}
+
+	optimal := make([]byte, len(input))
+	p := 0
+	for _, ch := range []byte{'r', 'v', 'b', 'y', 'g', 'o'} {
+		if count, ok := counts[ch]; ok {
+			for range count {
+				optimal[p] = ch
+				p += 1
+			}
+		}
+	}
+
+	return part1(optimal)
 }
 
 func Solve(input []byte) (int, int, error) {
