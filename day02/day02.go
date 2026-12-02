@@ -12,12 +12,12 @@ var posLookup = map[byte]int{
 func part1(input []byte) int {
 	pos := 0
 	for _, nextChar := range input {
-		currOrder := pos % 6
-		nextOrder := posLookup[nextChar]
-		if nextOrder > currOrder {
-			pos += nextOrder - currOrder
-		} else if nextOrder < currOrder {
-			pos += 6 - currOrder + nextOrder
+		curr := pos % 6
+		next := posLookup[nextChar]
+		if next > curr {
+			pos += next - curr
+		} else if next < curr {
+			pos += 6 - curr + next
 		} else {
 			pos += 6
 		}
