@@ -34,4 +34,4 @@ go.work.sum
 # .vscode/
 
 # Advent of Code
-/input.txt
+input.txt
