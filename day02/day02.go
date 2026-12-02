@@ -9,12 +9,10 @@ var posLookup = map[byte]int{
 	'v': 5,
 }
 
-var wayLookup = []byte{'r', 'o', 'y', 'g', 'b', 'v'}
-
 func part1(input []byte) int {
 	pos := 0
 	for _, nextChar := range input {
-		currOrder := posLookup[wayLookup[pos%6]]
+		currOrder := pos % 6
 		nextOrder := posLookup[nextChar]
 		if nextOrder > currOrder {
 			pos += nextOrder - currOrder
