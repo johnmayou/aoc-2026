@@ -57,6 +57,10 @@ func run(args []string, out io.Writer, inputs fs.FS, days map[int]solver) error 
 		return err
 	}
 
+	if input[len(input)-1] == '\n' {
+		input = input[:len(input)-1]
+	}
+
 	part1, part2, err := solve(input)
 	if err != nil {
 		return fmt.Errorf("day %d: %w", *day, err)
